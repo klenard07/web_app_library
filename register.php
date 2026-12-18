@@ -51,67 +51,62 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
     }
 }
+// Φόρτωση κοινού header
+$basePath = "";
+$pageTitle = "Εγγραφή Χρήστη - Δημοτική Βιβλιοθήκη";
+include "includes/header.php";
 ?>
-<!DOCTYPE html>
-<html lang="el">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Εγγραφή Χρήστη - Δημοτική Βιβλιοθήκη</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-    <main class="auth-container">
-        <h1>Εγγραφή Χρήστη</h1>
+<main class="auth-container">
+    <h1>Εγγραφή Χρήστη</h1>
 
-        <?php if (!empty($error)): ?>
-            <div class="alert alert-error"><?php echo $error; ?></div>
-        <?php endif; ?>
+    <?php if (!empty($error)): ?>
+        <div class="alert alert-error"><?php echo $error; ?></div>
+    <?php endif; ?>
 
-        <div id="jsError" class="alert alert-error" style="display: none;"></div>
+    <div id="jsError" class="alert alert-error" style="display: none;"></div>
 
-        <form id="registerForm" method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" novalidate>
-            <div class="form-group">
-                <label for="username">Username:</label>
-                <input type="text" id="username" name="username" value="<?php echo $username; ?>">
+    <form id="registerForm" method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" novalidate>
+        <div class="form-group">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" value="<?php echo $username; ?>">
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" value="<?php echo $email; ?>">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Κωδικός Πρόσβασης:</label>
+            <input type="password" id="password" name="password">
+        </div>
+
+        <div class="form-group">
+            <label>Επιλογή Ρόλου:</label>
+            <div class="radio-group">
+                <label>
+                    <input type="radio" name="role" value="member" <?php if ($role == "member") echo "checked"; ?>>
+                    Μέλος
+                </label>
+                <label>
+                    <input type="radio" name="role" value="librarian" <?php if ($role == "librarian") echo "checked"; ?>>
+                    Βιβλιοθηκονόμος
+                </label>
             </div>
+        </div>
 
-            <div class="form-group">
-                <label for="email">Email:</label>
-                <input type="email" id="email" name="email" value="<?php echo $email; ?>">
-            </div>
+        <div class="form-group">
+            <label for="reg_code">Ειδικός Κωδικός Εγγραφής:</label>
+            <input type="text" id="reg_code" name="reg_code">
+        </div>
 
-            <div class="form-group">
-                <label for="password">Κωδικός Πρόσβασης:</label>
-                <input type="password" id="password" name="password">
-            </div>
+        <button type="submit">Εγγραφή</button>
+    </form>
 
-            <div class="form-group">
-                <label>Επιλογή Ρόλου:</label>
-                <div class="radio-group">
-                    <label>
-                        <input type="radio" name="role" value="member" <?php if ($role == "member") echo "checked"; ?>>
-                        Μέλος
-                    </label>
-                    <label>
-                        <input type="radio" name="role" value="librarian" <?php if ($role == "librarian") echo "checked"; ?>>
-                        Βιβλιοθηκονόμος
-                    </label>
-                </div>
-            </div>
+    <p>Έχετε ήδη λογαριασμό; <a href="login.php">Σύνδεση</a></p>
+    <p><a href="index.php">Επιστροφή στην αρχική σελίδα</a></p>
+</main>
 
-            <div class="form-group">
-                <label for="reg_code">Ειδικός Κωδικός Εγγραφής:</label>
-                <input type="text" id="reg_code" name="reg_code">
-            </div>
+<script src="js/validation.js"></script>
 
-            <button type="submit">Εγγραφή</button>
-        </form>
-
-        <p>Έχετε ήδη λογαριασμό; <a href="login.php">Σύνδεση</a></p>
-        <p><a href="index.php">Επιστροφή στην αρχική σελίδα</a></p>
-    </main>
-
-    <script src="js/validation.js"></script>
-</body>
-</html>
+<?php include "includes/footer.php"; ?>
