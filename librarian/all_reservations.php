@@ -4,7 +4,7 @@ require_once "../includes/rbac.php";
 requireRole(2, "../");
 
 $basePath = "../";
-$pageTitle = "Όλες οι Κρατήσεις - Δημοτική Βιβλιοθήκη";
+$pageTitle = "Όλες οι Κρατήσεις - Βιβλιοθήκη";
 include "../includes/header.php";
 ?>
 <main class="page-container">

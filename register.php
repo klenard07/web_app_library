@@ -53,7 +53,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 }
 // Φόρτωση κοινού header
 $basePath = "";
-$pageTitle = "Εγγραφή Χρήστη - Δημοτική Βιβλιοθήκη";
+$pageTitle = "Εγγραφή Χρήστη - Βιβλιοθήκη";
 include "includes/header.php";
 ?>
 <main class="auth-container">

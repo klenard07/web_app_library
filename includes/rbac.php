@@ -3,14 +3,14 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
-// Έλεγχος ότι ο χρήστης είναι συνδεδεμένος
+/** Ανακατευθύνει στο login αν ο χρήστης δεν είναι συνδεδεμένος. */
 function requireLogin($basePath = "") {
     if (!isset($_SESSION["user_id"])) {
         header("Location: " . $basePath . "login.php");
         exit();
     }
 }
-// Έλεγχος ότι ο χρήστης έχει τον σωστό ρόλο
+/** Ελέγχει αν ο χρήστης έχει τον απαιτούμενο ρόλο, αλλιώς επιστρέφει 403. */
 function requireRole($requiredRoleId, $basePath = "") {
     requireLogin($basePath);
 

@@ -1,12 +1,12 @@
 <?php
-// Κλάση για εγγραφή και σύνδεση χρηστών
+/** Διαχειρίζεται την εγγραφή και τη σύνδεση χρηστών. */
 class Auth {
     private $conn;
-    // Constructor που δέχεται τη σύνδεση PDO
+    /** Αποθηκεύει τη σύνδεση PDO. */
     public function __construct($db) {
         $this->conn = $db;
     }
-    // Εγγραφή νέου χρήστη
+    /** Καταχωρεί νέο χρήστη μετά από έλεγχο ρόλου, κωδικού και διπλοτύπων. */
     public function register($username, $email, $password, $role, $reg_code) {
         // Έλεγχος αντιστοιχίας ρόλου και ειδικού κωδικού
         $role_id = 0;
@@ -66,7 +66,7 @@ class Auth {
             ];
         }
     }
-    // Σύνδεση χρήστη με email και password
+    /** Ελέγχει τα στοιχεία σύνδεσης και επιστρέφει τον χρήστη ή false. */
     public function login($email, $password) {
         try {
             $sql = "SELECT user_id, username, email, password, role_id FROM users WHERE email = :email";

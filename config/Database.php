@@ -1,12 +1,12 @@
 <?php
-// Κλάση σύνδεσης με τη βάση δεδομένων (PDO)
+/** Σύνδεση με τη βάση δεδομένων μέσω PDO. */
 class Database {
     private $host = "localhost";
     private $db_name = "db_library";
     private $username = "root";
     private $password = "";
     public $conn;
-    // Δημιουργία και επιστροφή σύνδεσης PDO
+    /** Επιστρέφει τη σύνδεση με τη βάση ή null σε σφάλμα. */
     public function getConnection() {
         $this->conn = null;
         try {
@@ -17,7 +17,7 @@ class Database {
             );
             $this->conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $e) {
-            echo "Σφάλμα σύνδεσης με τη βάση: " . $e->getMessage();
+            $this->conn = null;
         }
         return $this->conn;
     }

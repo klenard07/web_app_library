@@ -4,7 +4,7 @@ require_once "includes/rbac.php";
 requireLogin("");
 
 $basePath = "";
-$pageTitle = "Πίνακας Ελέγχου - Δημοτική Βιβλιοθήκη";
+$pageTitle = "Πίνακας Ελέγχου - Βιβλιοθήκη";
 // Προσδιορισμός ρόλου και επιλογών μενού ανάλογα με το role_id
 $roleName = "Μέλος";
 $menuItems = [
