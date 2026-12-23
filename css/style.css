@@ -302,6 +302,7 @@ a { color: var(--primary); }
 .stat-value { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 1.6rem; font-weight: bold; line-height: 1.1; }
 .stat-label { display: block; font-size: 0.88rem; color: var(--text-muted); margin-top: 0.2rem; }
 
+.dashboard-menu + .dashboard-menu { margin-top: 1.6rem; }
 .dashboard-menu h2 { font-size: 1.2rem; margin-bottom: 0.9rem; }
 .dashboard-card { display: flex; flex-direction: column; gap: 0.45rem; text-decoration: none; color: var(--text); padding: 1.25rem; border-top: 4px solid var(--primary); transition: transform 0.2s ease, box-shadow 0.2s ease; }
 .dashboard-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
