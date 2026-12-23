@@ -325,7 +325,7 @@ a { color: var(--primary); }
 .data-card-actions .btn { width: 100%; }
 
 .empty-state { text-align: center; background-color: var(--bg); border: 1px dashed var(--border); border-radius: 12px; padding: 1.6rem 1.15rem; color: var(--text-muted); }
-.empty-state i { font-size: 1.9rem; color: var(--primary); display: block; margin-bottom: 0.45rem; }
+.empty-state > i { font-size: 1.9rem; color: var(--primary); display: block; margin-bottom: 0.45rem; }
 
 .site-footer { margin-top: auto; background-color: var(--footer-bg); color: var(--footer-text); text-align: center; padding: 1.15rem 1rem; font-size: 0.88rem; }
 

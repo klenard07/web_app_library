@@ -71,7 +71,7 @@ include "../includes/header.php";
                 <i class="bi bi-bookmark-check" aria-hidden="true"></i>
                 <p>Δεν έχετε ενεργές κρατήσεις αυτή τη στιγμή.</p>
                 <div class="page-back-wrap">
-                    <a class="btn btn-main" href="catalog.php"><i class="bi bi-book" aria-hidden="true"></i> <span>Κατάλογος Βιβλίων</span></a>
+                    <a class="btn btn-main" href="catalog.php">Κατάλογος Βιβλίων</a>
                 </div>
             </div>
         <?php else: ?>
